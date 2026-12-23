@@ -3,7 +3,7 @@ version: '3'
 tasks:
   serve:
     cmds:
-      - hugo server --enableGitInfo --buildDrafts --buildExpired --buildFuture -p 1313
+      - hugo server --buildDrafts --buildExpired --buildFuture -p 1313
     desc: Run a development hugo server.
 
   build:
@@ -18,24 +18,46 @@ tasks:
         trap 'rm -rf "$out"' EXIT
         hugo --minify --panicOnWarning --destination "$out"
         for want in \
+          'style.css?v=' \
+          'content="https://semior.dev/img/me_2.png"' \
+          'href=https://blog.semior.dev>Blog</a>' \
+          'src=img/me_2.png' \
           '<h1>Yelshat Duskaliyev</h1>' \
-          'EPAM' 'ITKey' 'Marketplace Technologies' 'Technodom Operator JSC' \
+          'Senior Backend Engineer</p>' \
+          'Budapest, Hungary</span>' \
+          'href=mailto:yduskaliyev@semior.dev>' \
+          'href=cv.pdf download>Download PDF</a>' \
+          'I design and build microservices' \
+          'Senior Software Engineer, EPAM</h3>' \
+          'Lead Go Developer, ITKey</h3>' \
+          'Go Developer, Marketplace Technologies</h3>' \
+          'Junior Developer, Technodom Operator JSC</h3>' \
+          'Enterprise client project (under NDA).</p>' \
+          '<li>Implemented mTLS' \
+          '<p>Backend developer of an internal ERP project.' \
+          'gRoxy</a>' \
+          'HR-Bot scheduling service</h3>' \
+          'Observability and security</strong>' \
+          'OpenTelemetry, HashiCorp Vault' \
           'Claude Certified Architect' \
-          'Download PDF' \
-          'https://blog.semior.dev' \
-          'mailto:' \
-          'style.css?v='
+          'Innopolis University</a>' \
+          'English (B2+)' \
+          'Codeforces</a>' \
+          'The mistake.' \
+          'Westworld' \
+          'homelab'
         do
           grep -qF -- "$want" "$out/index.html" || { echo "check: index.html lacks: $want" >&2; exit 1; }
         done
     desc: Build the site to a temp directory, fail on any warning, error or missing CV content
 
-  gencv:
+  pdf:
     cmds:
-      - go run main.go
-    dir: ./gencv
-    desc: Generate CV from cv.md
-    env:
-      MDLOCATION: ../cv.md
-      OUTPUT_PDF_LOCATION: ../static/cv.pdf
-      TEMPLATE_LOCATION: tmpl.html
+      - |
+        img=semior-site-build
+        tmp=$(mktemp)
+        trap 'rm -f "$tmp"' EXIT
+        docker build --target build -t "$img" . || exit 1
+        docker run --rm "$img" cat public/cv.pdf > "$tmp" || exit 1
+        cp "$tmp" static/cv.pdf
+    desc: Print the CV page to PDF in the Docker build stage, which fails unless it is 2 pages, then refresh static/cv.pdf

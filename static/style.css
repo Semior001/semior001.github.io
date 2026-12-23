@@ -160,3 +160,28 @@ footer p + p { margin-top: 8px; }
   .body, .entry { grid-template-columns: minmax(0, 1fr); }
   .intro { gap: 24px; padding-top: 28px; padding-bottom: 36px; }
 }
+
+/* A4 is about 794 CSS px wide: zoom fits the 1080 px layout to it */
+@page { size: A4; margin: 12mm 0; }
+@page :first { margin-top: 0; }
+@media print {
+  :root { zoom: 0.735; }
+  /* the page margins stay white, so the ground is white too */
+  body { background: #fff; }
+  .top { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  nav, .top .download { display: none; }
+  h1 { font-size: 64px; }
+  .intro { padding-top: 32px; padding-bottom: 32px; }
+  .body { grid-template-columns: minmax(0, 1fr) 260px; gap: 48px; padding-top: 28px; padding-bottom: 0; }
+  main { gap: 26px; }
+  main section { gap: 14px; }
+  .summary { font-size: 18px; }
+  .entry { grid-template-columns: 150px minmax(0, 1fr); padding-top: 12px; }
+  li { margin-bottom: 2px; }
+  aside { gap: 22px; }
+  footer { padding-top: 18px; padding-bottom: 0; }
+  footer p { max-width: none; }
+  footer p:first-child { padding-top: 12px; }
+  .entry, .cards article, aside section, footer { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
