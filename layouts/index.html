@@ -1,54 +1,129 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.LanguageCode | default "en-us" }}">
+<html lang="{{ site.Language.Locale }}">
   <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Yelshat Duskaliyev</title>
-    <link rel="stylesheet" href="/style.css">
-    <!--[if lt IE 9]>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
-    <![endif]-->
+    {{ partial "head.html" . }}
   </head>
   <body>
-    <div class="wrapper">
-      <header>
-        <h1><a href="{{ .Site.BaseURL }}">{{ .Site.Title }}</a></h1>
-
-        <p>{{ .Site.Params.description }}</p>
-
-        {{- with .Site.Menus.main }}
-        {{ range . }}
-        <p class="view"><a href="{{.URL }}">{{ .Name }}</a></p>
-        {{ end }}
+    {{- $cv := hugo.Data.cv }}
+    <header class="top">
+      <nav aria-label="Site">
+        {{- with index $cv.nav 0 }}
+        <a class="brand" href="{{ .url }}">{{ .name }}</a>
         {{- end }}
+        <div class="links">
+          {{- range after 1 $cv.nav }}
+          <a href="{{ .url }}"{{ if eq .url $.RelPermalink }} aria-current="page"{{ end }}>{{ .name }}</a>
+          {{- end }}
+        </div>
+      </nav>
+      <div class="intro">
+        <img class="photo" src="{{ $cv.photo }}" alt="Portrait of {{ $cv.name }}">
+        <div class="who">
+          <h1>{{ $cv.name }}</h1>
+          <p class="role">{{ $cv.role }}</p>
+          <p class="contacts">
+            <span>{{ $cv.location }}</span>
+            {{- range $cv.contacts }}
+            <a href="{{ .url }}">{{ .name }}</a>
+            {{- end }}
+          </p>
+        </div>
+        <a class="download" href="cv.pdf" download>Download PDF</a>
+      </div>
+    </header>
 
-        <h3>On the web</h3>
-        {{- with .Site.Menus.web }}
-        {{ range . }}
-        <p class="view"><a href="{{.URL}}">{{ .Name }}</a></p>
-        {{ end }}
-        {{- end }}
+    <div class="body">
+      <main>
+        <p class="summary">{{ $cv.summary | markdownify }}</p>
 
-        <h3>In competitive programming</h3>
-        {{- with .Site.Menus.competitive }}
-        {{ range . }}
-        <p class="view"><a href="{{.URL}}">{{ .Name }}</a></p>
-        {{ end }}
-        {{- end }}
+        <section>
+          <h2>Experience</h2>
+          {{- range $cv.experience }}
+          <article class="entry">
+            <p class="when">{{ .period }}<br>{{ .place }}</p>
+            <div class="what">
+              <h3>{{ .title }}, {{ .company }}</h3>
+              {{- with .note }}
+              <p class="note">{{ . | markdownify }}</p>
+              {{- end }}
+              {{- with .bullets }}
+              <ul>
+                {{- range . }}
+                <li>{{ . | markdownify }}</li>
+                {{- end }}
+              </ul>
+              {{- end }}
+              {{- with .text }}
+              <p>{{ . | markdownify }}</p>
+              {{- end }}
+            </div>
+          </article>
+          {{- end }}
+        </section>
 
-        <h3>My mail</h3>
-        <p class="view"><a href="mail:{{ .Site.Params.Mail }}">{{ .Site.Params.Mail }}</a></p>
-      </header>
-      <section>
+        <section>
+          <h2>Open source</h2>
+          <div class="cards">
+            {{- range $cv.opensource }}
+            <article>
+              <h3><a href="{{ .url }}">{{ .name }}</a></h3>
+              <p>{{ .text | markdownify }}</p>
+            </article>
+            {{- end }}
+          </div>
+        </section>
 
-        {{ block "main" . }}
-          {{ .Content }}
-        {{ end }}
+        <section>
+          <h2>Earlier projects</h2>
+          {{- range $p := $cv.projects }}
+          <article class="entry">
+            <p class="when">{{ .period }}<br>{{ .role }}</p>
+            <div class="what">
+              <h3>{{ with .url }}<a href="{{ . }}">{{ $p.name }}</a>{{ else }}{{ $p.name }}{{ end }}</h3>
+              <p>{{ .text | markdownify }}</p>
+            </div>
+          </article>
+          {{- end }}
+        </section>
+      </main>
 
-        <p>{{ .Site.Params.Footer | safeHTML }}</p>
-
-      </section>
+      <aside>
+        <section>
+          <h2>Skills</h2>
+          {{- range $cv.skills }}
+          <p><strong>{{ .name }}</strong><br>{{ delimit .items ", " }}</p>
+          {{- end }}
+        </section>
+        <section>
+          <h2>Certification</h2>
+          {{- range $cv.certifications }}
+          <p><a href="{{ .url }}">{{ .name }}</a><br><span class="muted">{{ .issuer }}, {{ .period }}</span></p>
+          {{- end }}
+        </section>
+        <section>
+          <h2>Education</h2>
+          {{- range $cv.education }}
+          <p><a href="{{ .url }}">{{ .name }}</a><br>{{ .text | markdownify }}<br><span class="muted">{{ .period }}</span></p>
+          {{- end }}
+        </section>
+        <section>
+          <h2>Languages</h2>
+          <p>{{ $cv.languages }}</p>
+        </section>
+        <section>
+          <h2>Elsewhere</h2>
+          <p class="elsewhere">
+            {{- range $cv.elsewhere }}
+            <a href="{{ .url }}">{{ .name }}</a>
+            {{- end }}
+          </p>
+        </section>
+      </aside>
     </div>
+
+    <footer>
+      <p><em>{{ $cv.quote | markdownify }}</em> - {{ $cv.quote_source }}</p>
+      <p>{{ $cv.interests | markdownify }}</p>
+    </footer>
   </body>
 </html>

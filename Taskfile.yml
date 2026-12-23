@@ -17,7 +17,18 @@ tasks:
         out=$(mktemp -d)
         trap 'rm -rf "$out"' EXIT
         hugo --minify --panicOnWarning --destination "$out"
-    desc: Build the site to a temp directory, fail on any warning or error
+        for want in \
+          '<h1>Yelshat Duskaliyev</h1>' \
+          'EPAM' 'ITKey' 'Marketplace Technologies' 'Technodom Operator JSC' \
+          'Claude Certified Architect' \
+          'Download PDF' \
+          'https://blog.semior.dev' \
+          'mailto:' \
+          'style.css?v='
+        do
+          grep -qF -- "$want" "$out/index.html" || { echo "check: index.html lacks: $want" >&2; exit 1; }
+        done
+    desc: Build the site to a temp directory, fail on any warning, error or missing CV content
 
   gencv:
     cmds:

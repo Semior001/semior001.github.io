@@ -5,7 +5,8 @@ photo = "img/me_2.png"
 summary = "Senior backend engineer with 5+ years of Go in production. I design and build microservices, API gateways and developer tooling on Kubernetes. I led a backend team at ITKey and supervised technical decisions across four teams, and now I work at EPAM on a project for an enterprise client."
 languages = "English (B2+), Russian (native)"
 interests = "I own a small homelab where I experiment with Tailscale and Proxmox, and develop my own solutions for DNS and DHCP. I enjoy reading both fantastic and scientific literature, and I occasionally play computer games."
-quote = '"Evolution forged the entirety of sentient life on this planet using only one tool… The mistake.” - Dr. Robert Ford, Westworld, Season 1'
+quote = '"Evolution forged the entirety of sentient life on this planet using only one tool… The mistake.”'
+quote_source = "Dr. Robert Ford, Westworld, Season 1"
 
 [[nav]]
 name = "semior.dev"
