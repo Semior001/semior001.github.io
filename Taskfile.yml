@@ -11,6 +11,14 @@ tasks:
       - hugo --minify
     desc: Build the site to the 'public' directory
   
+  check:
+    cmds:
+      - |
+        out=$(mktemp -d)
+        trap 'rm -rf "$out"' EXIT
+        hugo --minify --panicOnWarning --destination "$out"
+    desc: Build the site to a temp directory, fail on any warning or error
+
   gencv:
     cmds:
       - go run main.go
