@@ -1,5 +1,5 @@
-# cache.appcache, your document html and data
-location ~* \.(?:manifest|appcache|html?|xml|json)$ {
+# cache.appcache, your document html and data, and the generated PDF
+location ~* \.(?:manifest|appcache|html?|xml|json|pdf)$ {
   expires -1;
 }
 

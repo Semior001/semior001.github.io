@@ -23,11 +23,12 @@ tasks:
           'href=https://blog.semior.dev>Blog</a>' \
           'src=img/me_2.png' \
           '<h1>Yelshat Duskaliyev</h1>' \
-          'Senior Backend Engineer</p>' \
+          'Backend Engineer - Go, Kubernetes</p>' \
           'Budapest, Hungary</span>' \
           'href=mailto:yduskaliyev@semior.dev>' \
           '<a class=print-only href=https://semior.dev>' \
-          'href=cv.pdf download>Download PDF</a>' \
+          'href="cv.pdf?v=' \
+          'download>Download PDF</a>' \
           'I design and build microservices' \
           'Senior Software Engineer, EPAM</h3>' \
           'Lead Go Developer, ITKey</h3>' \
