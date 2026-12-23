@@ -2,15 +2,12 @@ name = "Yelshat Duskaliyev"
 role = "Senior Backend Engineer"
 location = "Budapest, Hungary"
 photo = "img/me_2.png"
-summary = "Senior backend engineer with 5+ years of Go in production. I design and build microservices, API gateways and developer tooling on Kubernetes. I led a backend team at ITKey and supervised technical decisions across four teams, and now I work at EPAM on a project for an enterprise client."
+summary = "Senior backend engineer with almost 6 years of Go in production. I design and build microservices, API gateways and developer tooling on Kubernetes. I led a backend team at ITKey and supervised technical decisions across four teams, and now I work at EPAM on a project for an enterprise client."
 languages = "English (B2+), Russian (native)"
-interests = "I own a small homelab where I experiment with Tailscale and Proxmox, and develop my own solutions for DNS and DHCP. I enjoy reading both fantastic and scientific literature, and I occasionally play computer games."
-quote = '"Evolution forged the entirety of sentient life on this planet using only one tool… The mistake.”'
+authorization = ["EU Blue Card (Hungary)", "Citizen of Kazakhstan"]
+interests = "I own a small homelab where I experiment with Tailscale and Proxmox, and develop my own solutions for DNS ([dnsit](https://github.com/semior001/dnsit)) and DHCP. I enjoy reading both fantastic and scientific literature, and I occasionally play computer games."
+quote = '“Evolution forged the entirety of sentient life on this planet using only one tool… The mistake.”'
 quote_source = "Dr. Robert Ford, Westworld, Season 1"
-
-[[nav]]
-name = "semior.dev"
-url = "/"
 
 [[nav]]
 name = "CV"
@@ -27,6 +24,7 @@ url = "mailto:yduskaliyev@semior.dev"
 [[contacts]]
 name = "semior.dev"
 url = "https://semior.dev"
+print_only = true
 
 [[contacts]]
 name = "Github"
@@ -47,11 +45,10 @@ period = "01/2026 - present"
 place = "Budapest, Hungary (since 06/2026) / Almaty, Kazakhstan"
 note = "Enterprise client project (under NDA)."
 bullets = [
-  "Integrated the OpenTelemetry Go SDK and HashiCorp Vault to make service-to-service communication traceable and secure;",
-  "Implemented mTLS for service-to-service communication;",
-  "Managed data models and schema migrations, and ensured secure credential handling;",
-  "Developed unit, integration, and security tests for the continuous integration pipelines;",
-  "Optimized code for performance and reliability in production.",
+  "Developed and extended a Kubernetes operator that provisions OpenTelemetry collectors across a multi-cluster fleet, including its CRDs and configuration model;",
+  "Delivered it with Argo CD to clusters managed by Gardener;",
+  "Implemented mTLS for service-to-service communication, with credentials kept in HashiCorp Vault;",
+  "Developed unit, integration, and security tests for the CI pipelines.",
 ]
 
 [[experience]]
@@ -62,7 +59,7 @@ place = "Almaty, Kazakhstan"
 bullets = [
   "Led architecture design and implementation of scalable microservices using Go;",
   "Designed and implemented Helm charts for Kubernetes deployments, streamlining the CI/CD pipeline for multiple projects;",
-  "Architected and developed an RBAC-based API gateway that authorizes every request before it reaches the services of all teams;",
+  "Architected and developed an RBAC-based API gateway that sits in front of all 30+ services of the unit and authorizes every request;",
   "Built a custom code generator for Temporal workflows that gives an RPC-like development experience, adopted by all teams;",
   "Led a team of 3 backend developers and supervised technical decisions across a unit of 4 teams, each with 2-3 backend developers.",
 ]
@@ -72,13 +69,7 @@ title = "Senior Go Developer"
 company = "ITKey"
 period = "01/2023 - 08/2023"
 place = "Almaty, Kazakhstan"
-bullets = [
-  "Designed and implemented RESTful and gRPC APIs for internal services;",
-  "Developed event-driven systems using Kafka for reliable message processing;",
-  "Wrote comprehensive unit and integration tests to ensure code reliability;",
-  "Designed and implemented scalable microservices architecture for critical internal systems;",
-  "Participated in on-call rotations for production support.",
-]
+text = "Same technical scope as the lead role, without people management: gRPC and REST APIs, event-driven services on Kafka, on-call support."
 
 [[experience]]
 title = "Go Developer"
@@ -107,19 +98,19 @@ url = "https://github.com/Semior001/groxy"
 text = "gRPC mocking server with reverse-proxy capabilities, written in Go and configured with YAML. In benchmarks on a small set of requests it performs better than [gripmock](https://github.com/tokopedia/gripmock) and [wiremock](https://wiremock.org)."
 
 [[opensource]]
-name = "releaseit"
-url = "https://github.com/Semior001/releaseit"
-text = "Release notes builder. It generates release notes from pull requests and commits, and I have used it in several projects."
-
-[[opensource]]
-name = "glmrl"
-url = "https://github.com/Semior001/glmrl"
-text = "TUI that lists GitLab merge requests with advanced filters."
+name = "slogx"
+url = "https://github.com/cappuccinotm/slogx"
+text = "Extensions for Go's standard `log/slog`: a middleware chain for handlers, with request IDs, secret masking and stack traces on errors, plus a readable handler for local debugging and one for tests."
 
 [[opensource]]
 name = "trn"
 url = "https://github.com/cappuccinotm/trn"
 text = "Go library for time intervals. It started as the scheduling part of the HR-Bot project."
+
+[[opensource]]
+name = "releaseit"
+url = "https://github.com/Semior001/releaseit"
+text = "Release notes builder. It generates release notes from pull requests and commits, and I have used it in several projects."
 
 [[projects]]
 name = "HR-Bot scheduling service"
@@ -129,7 +120,7 @@ text = "Built the integration with calendar services (IMAP, SMTP, iCal), includi
 
 [[projects]]
 name = "Dvizz"
-role = "Go developer"
+role = "Go developer, summer internship"
 period = "07/2020 - 11/2020"
 text = "Supported existing services, implemented the database integration, concurrent workers and custom NATS-RPC methods."
 
@@ -149,7 +140,7 @@ items = ["gRPC", "REST", "Kafka", "NATS"]
 
 [[skills]]
 name = "Infrastructure"
-items = ["Kubernetes", "Helm", "Docker", "CI/CD"]
+items = ["Kubernetes", "Helm", "Argo CD", "Gardener", "Docker", "CI/CD"]
 
 [[skills]]
 name = "Data and workflows"
@@ -158,6 +149,10 @@ items = ["PostgreSQL", "Temporal"]
 [[skills]]
 name = "Observability and security"
 items = ["OpenTelemetry", "HashiCorp Vault", "mTLS", "RBAC"]
+
+[[skills]]
+name = "AI tooling"
+items = ["Claude Code", "agent pipelines"]
 
 [[education]]
 name = "Innopolis University"
@@ -176,19 +171,3 @@ name = "Claude Certified Architect - Foundations"
 url = "https://www.credly.com/badges/ffd0d8b0-df7e-42af-9587-d7889cfad745"
 issuer = "Anthropic"
 period = "12/2026 - 12/2027"
-
-[[elsewhere]]
-name = "Codeforces"
-url = "https://codeforces.com/profile/semior001"
-
-[[elsewhere]]
-name = "Informatics.MCCME"
-url = "https://informatics.mccme.ru/user/view.php?id=190610"
-
-[[elsewhere]]
-name = "Hackerrank"
-url = "https://hackerrank.com/semior001"
-
-[[elsewhere]]
-name = "ACMP"
-url = "https://acmp.ru/index.asp?main=user&id=162279"

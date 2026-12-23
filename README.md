@@ -7,7 +7,7 @@ Personal site. The home page is the CV. Hugo builds the page, headless Chromium 
 All CV text lives in `data/cv.toml`. Edit this file to change the page and the PDF.
 The layout is `layouts/index.html`, the style is `static/style.css`.
 
-- The first `[[nav]]` entry is the brand link. The other entries are the nav items.
+- A `[[contacts]]` entry with `print_only = true` shows in the PDF only.
 - `summary`, `quote`, `interests`, `note`, `bullets` and `text` accept inline markdown.
 - In `[[experience]]`, `note`, `bullets` and `text` are optional. In `[[projects]]`, `url` is optional.
 - `photo` is a relative path. It is also the link preview image.

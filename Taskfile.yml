@@ -26,6 +26,7 @@ tasks:
           'Senior Backend Engineer</p>' \
           'Budapest, Hungary</span>' \
           'href=mailto:yduskaliyev@semior.dev>' \
+          '<a class=print-only href=https://semior.dev>' \
           'href=cv.pdf download>Download PDF</a>' \
           'I design and build microservices' \
           'Senior Software Engineer, EPAM</h3>' \
@@ -42,7 +43,7 @@ tasks:
           'Claude Certified Architect' \
           'Innopolis University</a>' \
           'English (B2+)' \
-          'Codeforces</a>' \
+          'EU Blue Card (Hungary)<br>Citizen of Kazakhstan' \
           'The mistake.' \
           'Westworld' \
           'homelab'

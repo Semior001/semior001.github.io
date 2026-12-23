@@ -7,14 +7,9 @@
     {{- $cv := hugo.Data.cv }}
     <header class="top">
       <nav aria-label="Site">
-        {{- with index $cv.nav 0 }}
-        <a class="brand" href="{{ .url }}">{{ .name }}</a>
+        {{- range $cv.nav }}
+        <a href="{{ .url }}"{{ if eq .url $.RelPermalink }} aria-current="page"{{ end }}>{{ .name }}</a>
         {{- end }}
-        <div class="links">
-          {{- range after 1 $cv.nav }}
-          <a href="{{ .url }}"{{ if eq .url $.RelPermalink }} aria-current="page"{{ end }}>{{ .name }}</a>
-          {{- end }}
-        </div>
       </nav>
       <div class="intro">
         <img class="photo" src="{{ $cv.photo }}" alt="Portrait of {{ $cv.name }}">
@@ -24,7 +19,7 @@
           <p class="contacts">
             <span>{{ $cv.location }}</span>
             {{- range $cv.contacts }}
-            <a href="{{ .url }}">{{ .name }}</a>
+            <a{{ if .print_only }} class="print-only"{{ end }} href="{{ .url }}">{{ .name }}</a>
             {{- end }}
           </p>
         </div>
@@ -74,7 +69,7 @@
         </section>
 
         <section>
-          <h2>Earlier projects</h2>
+          <h2>Internships and university projects</h2>
           {{- range $p := $cv.projects }}
           <article class="entry">
             <p class="when">{{ .period }}<br>{{ .role }}</p>
@@ -111,12 +106,8 @@
           <p>{{ $cv.languages }}</p>
         </section>
         <section>
-          <h2>Elsewhere</h2>
-          <p class="elsewhere">
-            {{- range $cv.elsewhere }}
-            <a href="{{ .url }}">{{ .name }}</a>
-            {{- end }}
-          </p>
+          <h2>Work authorization</h2>
+          <p>{{ delimit $cv.authorization "<br>" | safeHTML }}</p>
         </section>
       </aside>
     </div>
